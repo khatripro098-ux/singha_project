@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone Input with Country Dropdown</title>
+
+<!-- intl-tel-input CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css"/>
+
+</head>
+<body>
+
+<input id="phone" type="tel" placeholder="Enter phone number">
+
+<!-- intl-tel-input JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+<script>
+const input = document.querySelector("#phone");
+const iti = window.intlTelInput(input, {
+    initialCountry: "auto",  // Automatically selects country if possible
+    geoIpLookup: function(callback) {
+        fetch('https://ipinfo.io/json?token=<YOUR_TOKEN>')
+        .then(resp => resp.json())
+        .then(data => callback(data.country))
+        .catch(() => callback('us'));
+    },
+    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+});
+
+// Get full number on change
+input.addEventListener('change', () => {
+    console.log(iti.getNumber());
+});
+</script>
+
+</body>
+</html>
